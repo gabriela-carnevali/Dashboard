@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENAI | Sistema Integrado de Cadeia de Frio</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mqtt/4.3.7/mqtt.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="bar-top">
+        <div class="logo-senai">SENAI SALTO - UNIDADE 125</div>
+        <div class="titulo-projeto">
+            <h1>SISTEMA INTEGRADO DE CADEIA DE FRIO E SEGURANÇA INDUSTRIAL</h1>
+            <p>Grupo: Ana Katy, Gabriela, João Marcos e Mateus</p>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        
+        <section class="painel-setor">
+            <h2>📦 Monitoramento da Carga</h2>
+            
+            <div class="card" id="card-carga">
+                <h3>Temperatura Interna (DHT22)</h3>
+                <p class="valor"><span id="temp-carga">--</span> °C</p>
+                <span class="subtext">Operação ideal: Temperaturas Negativas</span>
+            </div>
+
+            <div class="card">
+                <h3>Umidade da Carga</h3>
+                <p class="valor"><span id="umid-carga">--</span> %</p>
+            </div>
+        </section>
+
+        <section class="painel-setor">
+            <h2>🔥 Segurança do Motor & Cabine</h2>
+            
+            <div class="card" id="card-motor">
+                <h3>Temperatura do Motor</h3>
+                <p class="valor"><span id="temp-motor">--</span> °C</p>
+                <span class="subtext">Limite de Alerta: 60°C</span>
+            </div>
+
+            <div class="card" id="card-gas">
+                <h3>Sensor de Gás/Fumaça (MQ2)</h3>
+                <p class="valor"><span id="gas-motor">--</span> ppm</p>
+                <span class="subtext">Gases Inflamáveis / Fumaça</span>
+            </div>
+
+            <div class="card atuadores">
+                <h3>Intervenção Manual Remota</h3>
+                <div class="botoes">
+                    <button id="btn-rele-off" class="btn perigo">Desligar Motor (Relé)</button>
+                    <button id="btn-rele-on" class="btn normal">Resetar Sistema</button>
+                </div>
+                <p class="status-sistema">Status do Sistema: <strong id="status-rele">Operação Normal</strong></p>
+            </div>
+        </section>
+
+        <section class="painel-setor">
+            <h2>📍 Rastreamento & Análise Preditiva</h2>
+            
+            <div class="card">
+                <h3>Coordenadas GPS (GT-U7)</h3>
+                <p class="gps-texto">Lat: <span id="gps-lat">--</span></p>
+                <p class="gps-texto">Lng: <span id="gps-lng">--</span></p>
+            </div>
+
+            <div class="card" id="card-eta">
+                <h3>Análise de Rota (Google Maps API)</h3>
+                <div class="eta-box">
+                    <p>Status da Rota: <strong id="rota-status">Aguardando telemetria...</strong></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+:root {
+    --bg-principal: #0f172a;
+    --bg-card: #1e293b;
+    --texto: #f8fafc;
+    --azul-senai: #ff0000; /* Vermelho institucional ou altere para #0056b3 se preferir azul */
+    --vermelho-alerta: #ef4444;
+    --laranja-aviso: #f59e0b;
+    --verde-ok: #10b981;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--bg-principal);
+    color: var(--texto);
+    margin: 0;
+    padding: 20px;
+}
+
+.bar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #0056b3;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.logo-senai {
+    font-weight: bold;
+    background-color: #0056b3;
+    padding: 8px 15px;
+    border-radius: 4px;
+}
+
+.titulo-projeto h1 {
+    margin: 0;
+    font-size: 1.3rem;
+    text-align: right;
+}
+
+.titulo-projeto p {
+    margin: 5px 0 0 0;
+    font-size: 0.9rem;
+    color: #94a3b8;
+    text-align: right;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.painel-setor {
+    background-color: rgba(255, 255, 255, 0.02);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+}
+
+.painel-setor h2 {
+    font-size: 1.1rem;
+    border-left: 4px solid #0056b3;
+    padding-left: 10px;
+    margin-top: 0;
+}
+
+.card {
+    background-color: var(--bg-card);
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: background 0.3s;
+}
+
+.card h3 {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+}
+
+.valor {
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin: 10px 0;
+    color: #38bdf8;
+}
+
+.subtext {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.gps-texto {
+    font-family: monospace;
+    font-size: 1.1rem;
+    margin: 5px 0;
+    color: #cbd5e1;
+}
+
+/* CLASSES DINÂMICAS DISPARADAS PELO JAVASCRIPT */
+.critico {
+    background-color: #7f1d1d !important;
+    border: 1px solid var(--vermelho-alerta);
+}
+.critico .valor { color: #fee2e2; }
+
+.atencao {
+    background-color: #78350f !important;
+    border: 1px solid var(--laranja-aviso);
+}
+.atencao .valor { color: #fef3c7; }
+
+/* BOTÕES */
+.botoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+}
+
+.btn.perigo { background-color: var(--vermelho-alerta); }
+.btn.normal { background-color: var(--verde-ok); }
+.btn:hover { filter: brightness(1.2); }
